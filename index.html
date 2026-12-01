@@ -20,11 +20,16 @@
 
     <!--  COLUMN 1: image -->
     <div class="image-column">
-      <img src="Images/atlas-screen.png" alt="atlas monitor">
-      <!--  layered on top of the monitor (same 1280x2160 canvas, so it lines up exactly) -->
-      <img src="Images/news.png" alt="breaking news">
-      <!--  to add more layers, add another <img> here; later ones sit on top -->
+      <!--  the stage keeps the drawings' 1280x2160 shape, so anything placed on it in % stays lined up with them -->
+      <div class="image-stage">
+        <img src="Images/atlas-screen.png" alt="atlas monitor">
+        <!--  layered on top of the monitor (same 1280x2160 canvas, so it lines up exactly) -->
+        <img src="Images/news.png" alt="breaking news">
+        <!--  to add more layers, add another <img> here; later ones sit on top -->
 
+        <!--  a new ZFC theorem appears here every second (js/news-theorems.js) -->
+        <div id="news-theorem"></div>
+      </div>
     </div>
 
     <!--  COLUMN 2: links -->
@@ -293,5 +298,9 @@
     </div>
     </div> <!--  end of column 3 -->
   </div>
+
+  <!--  ZFC theorem generator from the game, then the once-a-second loop that fills the speech bubble -->
+  <script src="js/theorem.js"></script>
+  <script src="js/news-theorems.js"></script>
 </body>
 </html>

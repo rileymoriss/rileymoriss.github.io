@@ -13,6 +13,19 @@
     border: 2px solid #000000;
   }
 
+/* Theorem fonts, copied from the game (licences in fonts/).
+   CMU Typewriter: Computer Modern Unicode, SIL Open Font License. */
+@font-face {
+  font-family: 'CMU Typewriter';
+  src: url(fonts/CMUTypewriter-Regular.otf) format('opentype');
+}
+/* CMU Typewriter lacks ∀ ∃ ∧ ∨ ⇒ ⇔; only those come from Latin Modern Math (GUST Font License). */
+@font-face {
+  font-family: 'LM Math symbols';
+  src: url(fonts/LatinModernMath-Regular.otf) format('opentype');
+  unicode-range: U+2200, U+2203, U+2227, U+2228, U+21D2, U+21D4;
+}
+
 body {
   background-image: url("./Images/starbg2.gif");
   color: wheat;
@@ -59,20 +72,52 @@ body {
         .image-column {
             overflow: hidden;
             min-height: 0;
-            position: relative; /* lets the images stack on top of each other */
+            position: relative;
+            container-type: size; /* lets the stage size itself from the column (cqw/cqh units) */
         }
-        /* every image in the column fills it exactly, stacked; later images sit on top */
-        .image-column img {
+
+        /* The stage has the drawings' exact 1280x2160 shape and covers the column
+           (like object-fit: cover), trimming the edges if the screen shape differs.
+           Everything on it is placed in %, so it stays lined up with the drawings. */
+        .image-stage {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: max(100cqw, calc(100cqh * 1280 / 2160));
+            aspect-ratio: 1280 / 2160;
+            container-type: inline-size; /* so the bubble text can scale with the stage */
+        }
+
+        /* every image fills the stage exactly, stacked; later images sit on top */
+        .image-stage img {
             position: absolute;
             top: 0;
             left: 0;
             display: block;
             width: 100%;
             height: 100%;
-            object-fit: cover; /* fills the column, trims edges if the screen shape differs */
             /* the drawing is black lines on a transparent background; invert turns them white
                so they show on the stars. Alternative: replace with  background-color: white;  */
             filter: invert(1);
+        }
+
+        /* Theorem text inside the news anchor's speech bubble.
+           Measured from news.png: the safe area inside the bubble is x 248-600, y 235-575 of 1280x2160. */
+        #news-theorem {
+            position: absolute;
+            left: 19.4%;
+            top: 10.9%;
+            width: 27.5%;
+            height: 15.7%;
+            overflow-y: auto;
+            scrollbar-width: none; /* long theorems still scroll with the mouse wheel */
+            overflow-wrap: anywhere;
+            color: white;
+            line-height: 1.2;
+            /* same fonts as the game's theorem box */
+            font-family: 'CMU Typewriter', 'LM Math symbols', monospace;
+            font-size: 3.2cqw; /* scales with the stage */
         }
 
         /* Columns 2 and 3: windows stacked vertically, sharing the height equally.
