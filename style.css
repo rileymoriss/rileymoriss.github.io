@@ -225,8 +225,7 @@ body {
             min-width: 0;
             overflow-y: auto; /* only the open list scrolls */
             padding: 0 20px 20px;
-            border: 2px solid white;
-            border-left: none; /* the tab bar draws this line, leaving a gap at the open tab */
+            border: none; /* only a left line, which the tab bar draws (with a gap at the open tab) */
             background-color: rgba(0, 0, 0, 0.7);
         }
 
