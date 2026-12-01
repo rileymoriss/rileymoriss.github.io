@@ -59,10 +59,19 @@
       </div>
     </div>
 
-    <!--  COLUMN 2: links -->
-    <div class="link-column">
-    <div class="window">
-      <h1> im a topologist now</h1>
+    <!--  COLUMNS 2-3: one tabbed panel. Clicking a tab shows its section and hides the others (js/tabs.js).
+          To add a tab: add a <button class="tab"> to the tab bar with data-tab="some-id",
+          and a <section class="tab-content" id="some-id" hidden> below. -->
+    <div class="tab-panel window">
+    <div class="tab-bar" role="tablist">
+      <button class="tab" role="tab" data-tab="topology">im a topologist now</button>
+      <button class="tab" role="tab" data-tab="misc">misc notes</button>
+      <button class="tab" role="tab" data-tab="history">history, philosophy, science &amp; coding</button>
+      <button class="tab" role="tab" data-tab="older">older notes &amp; research</button>
+    </div>
+
+    <!--  TAB 1 -->
+    <section class="tab-content" id="topology" role="tabpanel">
     <h2>basic topology notes</h2>
       <ul>
         <li><a href="Notes\Research\PhD\LES-Homotopy.pdf">proof of the les for a fibration</a></li>
@@ -137,10 +146,10 @@
         <li><a href="Notes\Research\PhD\The_Language_of_Infinity_Categories.pdf">A talk given at EAST2026 introducing the language of \(\infty\)-categories.</a></li>
       </ul>      
       
-    </div>
+    </section>
 
-    <div class="window">
-      <h1>misc notes</h1>
+    <!--  TAB 2 -->
+    <section class="tab-content" id="misc" role="tabpanel" hidden>
        <!-- <iframe src="https://rilem.atabook.org/" title="Guest Book" width="100%" height="90%"></iframe> -->
     <h2>recent notes</h2>
       <ul>
@@ -172,15 +181,10 @@
         \[\pi_i(X)\cong \pi_{i-1}(\Omega X)\cong \pi_{i+1}(BX)\]
       \[L\dashv R\]
       <iframe src="https://www.desmos.com/calculator/zkhf2w1oe2?embed" width="500" height="500" style="border: 1px solid #ccc" frameborder=0></iframe>
-    </div>
-    
+    </section>
 
-    </div> <!--  end of column 2 -->
-
-    <!--  COLUMN 3: links -->
-    <div class="link-column">
-    <div class="window">
-      <h1>history, philosophy, science and coding</h1>
+    <!--  TAB 3 -->
+    <section class="tab-content" id="history" role="tabpanel" hidden>
     <h2>the history of mathematics</h2>
       <ul>
         <li><a href="Notes\Research\PhD\Euclid.pdf"> (300 bc) euclid</a></li>   
@@ -218,10 +222,10 @@
         <li><a href="Subpages\exposition.html">reminders on how to write better</a></li>
       </ul>
       
-    </div>
+    </section>
 
-    <div class="window">
-        <h1>older notes and research interests</h1>
+    <!--  TAB 4 -->
+    <section class="tab-content" id="older" role="tabpanel" hidden>
 
     <h2>number theory</h2>
       <h3>thesis:</h3>
@@ -290,13 +294,15 @@
         <li><a href="Notes\Uni\Summary Metric.pdf">metric and hilbert spaces</a></li>
         <li><a href="Notes\Uni\Alg Top  Summary.pdf">algebraic topology</a></li>
       </ul>
-    </div>
+    </section>
 
-    </div> <!--  end of column 3 -->
+    </div> <!--  end of tab panel -->
   </div>
 
   <!--  ZFC theorem generator from the game, then the once-a-second loop that fills the speech bubble -->
   <script src="js/theorem.js"></script>
   <script src="js/news-theorems.js"></script>
+  <!--  switches between the tabs without loading a new page -->
+  <script src="js/tabs.js"></script>
 </body>
 </html>

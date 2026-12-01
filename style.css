@@ -49,7 +49,7 @@ body {
             /* Make the grid fill the whole screen height */
             height: 100%;
             box-sizing: border-box;
-            /* only pad the right edge; the link columns add their own top/bottom space */
+            /* only pad the right edge; the tab panel adds its own top/bottom space */
             padding: 0 20px 0 0;
             
             /* Gap between windows */
@@ -161,18 +161,50 @@ body {
             font-size: 3.2cqw;
         }
 
-        /* Columns 2 and 3: windows stacked vertically, sharing the height equally.
-           To rearrange, move a <div class="window"> between the two link-columns in index.html. */
-        .link-column {
+        /* Columns 2 and 3: one tabbed panel. The tab bar stays put; only the open list scrolls. */
+        .tab-panel {
+            grid-column: 2 / 4;
+            margin: 20px 0; /* space above and below the panel */
+            min-height: 0;
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            min-height: 0;
-            padding: 20px 0; /* space above and below the link windows */
+            padding: 0;
+            overflow: hidden;
         }
-        .link-column > .window {
+        .tab-bar {
+            display: flex;
+            flex: none;
+            border-bottom: 2px solid white;
+        }
+        .tab {
             flex: 1 1 0;
+            padding: 12px 10px;
+            background: none;
+            border: none;
+            border-right: 2px solid white;
+            color: antiquewhite;
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0.55; /* tabs that aren't open are dimmer */
+        }
+        .tab:last-child {
+            border-right: none;
+        }
+        .tab:hover,
+        .tab:focus-visible {
+            opacity: 0.85;
+        }
+        .tab.active {
+            opacity: 1;
+            background-color: rgba(245, 222, 179, 0.15); /* faint wheat highlight */
+        }
+        .tab-content {
+            flex: 1;
             min-height: 0;
+            overflow-y: auto; /* only the open list scrolls */
+            padding: 0 20px 20px;
         }
 
 a {
