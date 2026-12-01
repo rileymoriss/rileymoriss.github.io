@@ -89,8 +89,9 @@ body {
             container-type: inline-size; /* so the bubble text can scale with the stage */
         }
 
-        /* every image fills the stage exactly, stacked; later images sit on top */
-        .image-stage img {
+        /* every drawing layer fills the stage exactly, stacked; later images sit on top
+           (">" so this only applies to the layers, not the ticker's stickers) */
+        .image-stage > img {
             position: absolute;
             top: 0;
             left: 0;
@@ -118,6 +119,46 @@ body {
             /* same fonts as the game's theorem box */
             font-family: 'CMU Typewriter', 'LM Math symbols', monospace;
             font-size: 3.2cqw; /* scales with the stage */
+        }
+
+        /* News ticker inside the box under "breaking NEWS".
+           Measured from news.png: inside the box is x 282-1112, y 764-885 of 1280x2160. */
+        #news-ticker {
+            position: absolute;
+            left: 22%;
+            top: 35.4%;
+            width: 64.8%;
+            height: 5.6%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .ticker-track {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            width: max-content;
+            white-space: nowrap;
+            /* reuses the sticker marquee's animation: slides left by one copy, then repeats.
+               Bigger number = slower. */
+            animation: scroll-left 40s linear infinite;
+        }
+        #news-ticker:hover .ticker-track {
+            animation-play-state: paused;
+        }
+        /* every item gets the same space after it, so both copies are exactly the same width */
+        .ticker-track > * {
+            flex: none;
+            margin-right: 4cqw;
+        }
+        .ticker-track img {
+            height: 80%;
+            width: auto;
+        }
+        .ticker-track span {
+            color: white;
+            font-family: 'CMU Typewriter', 'LM Math symbols', monospace;
+            font-size: 3.2cqw;
         }
 
         /* Columns 2 and 3: windows stacked vertically, sharing the height equally.
@@ -187,29 +228,7 @@ h3 {
   animation: textShadow 1.6s infinite;
 }
 
-/* 1. The Container (Hides the overflow) */
-.marquee-container {
-    width: 100%;
-    overflow: hidden; /* Hides images as they move off-screen */
-    white-space: nowrap; /* Forces images to stay in a horizontal line */
-    position: relative;
-}
-
-/* 2. The Track (Moves the images) */
-.marquee-track {
-    display: inline-block;
-    animation: scroll-left 7s linear infinite; /* Adjust '10s' for speed */
-}
-
-/* 3. Image Styling */
-.marquee-track img {
-    height: 100px; /* Set a fixed height so they match */
-    margin-right: 10px; /* Space between images */
-    vertical-align: middle;
-    border: 2px solid black; /* Optional: adds a border to photos */
-}
-
-/* 4. The Animation Logic */
+/* Scrolling animation used by the news ticker */
 @keyframes scroll-left {
     from {
         transform: translateX(0);
@@ -222,7 +241,3 @@ h3 {
     }
 }
 
-/* OPTIONAL: Pause scrolling when hovering */
-.marquee-container:hover .marquee-track {
-    animation-play-state: paused;
-}
