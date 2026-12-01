@@ -57,7 +57,6 @@ body {
 
         /* Column 1: the image fills the whole column, from the top of the screen to the bottom */
         .image-column {
-            border-right: 2px solid white;
             overflow: hidden;
             min-height: 0;
         }
