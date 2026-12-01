@@ -30,11 +30,10 @@ padding-bottom: 100px; /* Add EXTRA padding at the bottom specifically */
 /* 2. THE MAIN GRID CONTAINER */
         .grid-container {
             display: grid;
-            /* Three equal columns */
-            grid-template-columns: 1fr 1fr 1fr; 
-            /* Two equal rows (for the split columns) */
-            grid-template-rows: 1fr 1fr;      
-            
+            /* Three equal columns (minmax stops wide content blowing a column out) */
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: minmax(0, 1fr);
+
             /* Make the grid fill the available vertical space */
             height: 100%; 
             
@@ -52,36 +51,35 @@ padding-bottom: 100px; /* Add EXTRA padding at the bottom specifically */
             overflow-y: auto; 
         }
 
-        /* 4. PLACEMENT LOGIC */
-        
-        /* Left Column: Spans both rows (Full Height) */
-        .left-panel {
-            grid-column: 1;
-            grid-row: 1 / 3; /* Spans from line 1 to 3 (all rows) */
+        /* 4. COLUMNS */
+
+        /* Column 1: the image fills the whole column */
+        .image-column {
+            border: 2px solid white;
+            overflow: hidden;
+            min-height: 0;
+        }
+        .image-column img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* fills the column, trims edges if the screen shape differs */
+            /* the drawing is black lines on a transparent background, so give it a white backing.
+               Alternative: remove this line and add  filter: invert(1);  for white lines on the stars. */
+            background-color: white;
         }
 
-        /* Middle Column Top */
-        .middle-top {
-            grid-column: 2;
-            grid-row: 1;
+        /* Columns 2 and 3: windows stacked vertically, sharing the height equally.
+           To rearrange, move a <div class="window"> between the two link-columns in index.html. */
+        .link-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-height: 0;
         }
-
-        /* Middle Column Bottom */
-        .middle-bottom {
-            grid-column: 2;
-            grid-row: 2;
-        }
-
-        /* Right Column Top */
-        .right-top {
-            grid-column: 3;
-            grid-row: 1;
-        }
-
-        /* Right Column Bottom */
-        .right-bottom {
-            grid-column: 3;
-            grid-row: 2;
+        .link-column > .window {
+            flex: 1 1 0;
+            min-height: 0;
         }
 
 a {
