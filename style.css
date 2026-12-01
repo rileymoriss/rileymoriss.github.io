@@ -161,50 +161,63 @@ body {
             font-size: 3.2cqw;
         }
 
-        /* Columns 2 and 3: one tabbed panel. The tab bar stays put; only the open list scrolls. */
+        /* Columns 2 and 3: one tabbed panel, tabs down the left side.
+           The open tab has no line on its right, so it runs straight into its list.
+           The tab bar stays put; only the open list scrolls. */
         .tab-panel {
             grid-column: 2 / 4;
             margin: 20px 0; /* space above and below the panel */
             min-height: 0;
-            display: flex;
-            flex-direction: column;
-            padding: 0;
-            overflow: hidden;
+            display: flex; /* tab bar on the left, list on the right */
         }
         .tab-bar {
             display: flex;
+            flex-direction: column;
             flex: none;
-            border-bottom: 2px solid white;
+        }
+        /* below the last tab, carry the line down to the bottom of the panel */
+        .tab-bar::after {
+            content: "";
+            flex: 1;
+            border-right: 2px solid white;
         }
         .tab {
-            flex: 1 1 0;
-            padding: 12px 10px;
-            background: none;
-            border: none;
-            border-right: 2px solid white;
-            color: antiquewhite;
+            writing-mode: sideways-lr; /* text runs up the tab, bottom to top */
+            flex: none;
+            /* each tab is at most a quarter of the panel tall; longer names wrap onto a second line */
+            max-height: calc((100vh - 40px) / 4);
+            padding: 16px 8px;
+            line-height: 1.15;
+            border: 2px solid white;
+            border-bottom: none; /* the next tab's top line separates them */
+            background-color: rgba(0, 0, 0, 0.45);
+            color: rgba(250, 235, 215, 0.5); /* tabs that aren't open are dimmer */
             font-family: inherit;
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            opacity: 0.55; /* tabs that aren't open are dimmer */
         }
-        .tab:last-child {
-            border-right: none;
+        .tab:last-of-type {
+            border-bottom: 2px solid white;
         }
         .tab:hover,
         .tab:focus-visible {
-            opacity: 0.85;
+            color: rgba(250, 235, 215, 0.8);
         }
+        /* the open tab: same background as the list and no line on its right */
         .tab.active {
-            opacity: 1;
-            background-color: rgba(245, 222, 179, 0.15); /* faint wheat highlight */
+            background-color: rgba(0, 0, 0, 0.7);
+            color: antiquewhite;
+            border-right-color: transparent;
         }
         .tab-content {
             flex: 1;
-            min-height: 0;
+            min-width: 0;
             overflow-y: auto; /* only the open list scrolls */
             padding: 0 20px 20px;
+            border: 2px solid white;
+            border-left: none; /* the tab bar draws this line, leaving a gap at the open tab */
+            background-color: rgba(0, 0, 0, 0.7);
         }
 
 a {
