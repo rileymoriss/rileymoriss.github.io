@@ -185,11 +185,14 @@ body {
             writing-mode: sideways-lr; /* text runs up the tab, bottom to top */
             flex: none;
             /* each tab is at most a quarter of the panel tall; longer names wrap onto a second line */
-            max-height: calc((100vh - 40px) / 4);
+            /* (minus the gaps between tabs) */
+            max-height: calc((100vh - 40px - 24px) / 4);
             padding: 16px 8px;
             line-height: 1.15;
             border: 2px solid white;
-            border-bottom: none; /* the next tab's top line separates them */
+            border-radius: 12px 0 0 12px; /* round the two outer (left) corners */
+            margin-bottom: 6px; /* small gap so each tab's rounded corners show */
+            position: relative; /* for the line drawn in the gap, below */
             background-color: rgba(0, 0, 0, 0.45);
             color: rgba(250, 235, 215, 0.5); /* tabs that aren't open are dimmer */
             font-family: inherit;
@@ -197,8 +200,15 @@ body {
             font-weight: bold;
             cursor: pointer;
         }
-        .tab:last-of-type {
-            border-bottom: 2px solid white;
+        /* carry the list's left line through the gap under each tab, so it stays unbroken */
+        .tab::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            right: -2px;
+            width: 2px;
+            height: calc(2px + 6px); /* the tab's bottom border + the gap */
+            background-color: white;
         }
         .tab:hover,
         .tab:focus-visible {
