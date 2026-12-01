@@ -233,6 +233,28 @@ a {
   color: wheat;
   text-decoration: none;
 }
+
+/* GitHub button in the code section: profile picture + address in a rounded box */
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 40px; /* lines up with the list above */
+  padding: 8px 16px 8px 8px;
+  border: 2px solid white;
+  border-radius: 12px; /* same rounding as the tabs */
+  opacity: 0.85;
+}
+.github-link:hover,
+.github-link:focus-visible {
+  opacity: 1;
+  background-color: rgba(245, 222, 179, 0.15);
+}
+.github-link img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
 h1 {
   font-size: 30px;
   color: antiquewhite;
