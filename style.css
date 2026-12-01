@@ -64,9 +64,9 @@ padding-bottom: 100px; /* Add EXTRA padding at the bottom specifically */
             width: 100%;
             height: 100%;
             object-fit: cover; /* fills the column, trims edges if the screen shape differs */
-            /* the drawing is black lines on a transparent background, so give it a white backing.
-               Alternative: remove this line and add  filter: invert(1);  for white lines on the stars. */
-            background-color: white;
+            /* the drawing is black lines on a transparent background; invert turns them white
+               so they show on the stars. Alternative: replace with  background-color: white;  */
+            filter: invert(1);
         }
 
         /* Columns 2 and 3: windows stacked vertically, sharing the height equally.
